@@ -1,0 +1,175 @@
+#include <iostream> 
+
+#include <vector> 
+
+#include <fstream> 
+
+#include <string> 
+
+using namespace std; 
+
+  
+
+struct Contact { 
+
+    string name; 
+
+    string phone; 
+
+}; 
+
+  
+
+vector<Contact> phonebook; 
+
+  
+
+void loadData() { 
+
+    ifstream file("input.txt"); 
+
+    if (!file.is_open()) return; 
+
+    Contact c; 
+
+    while (file >> c.name >> c.phone) { 
+
+        phonebook.push_back(c); 
+
+    } 
+
+    file.close(); 
+
+} 
+
+  
+
+void saveData() { 
+
+    ofstream file("output.txt"); 
+
+    for (auto &c : phonebook) { 
+
+        file << c.name << " " << c.phone << "\n"; 
+
+    } 
+
+    file.close(); 
+
+} 
+
+  
+
+void addContact() { 
+
+    Contact c; 
+
+    cout << "Nama: "; cin >> c.name; 
+
+    cout << "No HP: "; cin >> c.phone; 
+
+    phonebook.push_back(c); 
+
+} 
+
+  
+
+void editContact() { 
+
+    string name; 
+
+    cout << "Masukkan nama yang ingin diedit: "; cin >> name; 
+
+    for (auto &c : phonebook) { 
+
+        if (c.name == name) { 
+
+            cout << "Nama baru: "; cin >> c.name; 
+
+            cout << "No HP baru: "; cin >> c.phone; 
+
+            return; 
+
+        } 
+
+    } 
+
+    cout << "Kontak tidak ditemukan!\n"; 
+
+} 
+
+  
+
+void deleteContact() { 
+
+    string name; 
+
+    cout << "Masukkan nama yang ingin dihapus: "; cin >> name; 
+
+    for (int i = 0; i < phonebook.size(); ++i) { 
+
+        if (phonebook[i].name == name) { 
+
+            phonebook.erase(phonebook.begin() + i); 
+
+            return; 
+
+        } 
+
+    } 
+
+    cout << "Kontak tidak ditemukan!\n"; 
+
+} 
+
+  
+
+void listContacts() { 
+
+    for (auto &c : phonebook) { 
+
+        cout << c.name << " - " << c.phone << "\n"; 
+
+    } 
+
+} 
+
+  
+
+int main() { 
+
+    loadData(); 
+
+    int choice; 
+
+  
+
+    while (true) { 
+
+        cout << "\n=== Aplikasi Phonebook ===\n"; 
+
+        cout << "1. Tambah Kontak\n2. Edit Kontak\n3. Hapus Kontak\n4. Lihat Semua Kontak\n5. Simpan dan Keluar\n"; 
+
+        cout << "Pilih: "; cin >> choice; 
+
+  
+
+        switch (choice) { 
+
+            case 1: addContact(); break; 
+
+            case 2: editContact(); break; 
+
+            case 3: deleteContact(); break; 
+
+            case 4: listContacts(); break; 
+
+            case 5: saveData(); return 0; 
+
+            default: cout << "Pilihan tidak valid!\n"; 
+
+        } 
+
+    } 
+
+} 
